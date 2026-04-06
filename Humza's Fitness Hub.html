@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///C:/Users/hum74/Downloads/humza-fitness.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humza's Fitness Hub</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #1a1a1a;
+    --bg3: #222;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f0;
+    --text2: #999;
+    --text3: #666;
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.12);
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.12);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.12);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.12);
+    --purple: #a855f7;
+    --purple-bg: rgba(168,85,247,0.12);
+    --radius: 10px;
+    --radius-sm: 7px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px; min-height: 100vh; }
+
+  /* Header */
+  .header { padding: 16px 20px 0; display: flex; align-items: center; justify-content: space-between; }
+  .header-left h1 { font-size: 18px; font-weight: 600; }
+  .header-left p { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .days-badge { background: var(--blue-bg); color: var(--blue); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(59,130,246,0.2); }
+
+  /* Nav */
+  .nav { display: flex; gap: 0; overflow-x: auto; padding: 14px 20px 0; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--text2); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+  .nav-btn.active { color: var(--text); border-bottom-color: var(--blue); }
+
+  /* Screens */
+  .screen { display: none; padding: 16px 20px 80px; }
+  .screen.active { display: block; }
+
+  /* Cards */
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+
+  /* Metrics */
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .metric { background: var(--bg3); border-radius: var(--radius-sm); padding: 12px; }
+  .metric-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+  .metric-val { font-size: 20px; font-weight: 700; color: var(--text); }
+  .metric-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+  /* Progress bar */
+  .prog-wrap { margin-bottom: 14px; }
+  .prog-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-bottom: 5px; }
+  .prog-bg { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 3px; background: var(--blue); transition: width 0.6s; }
+
+  /* Rows */
+  .row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .row:last-child { border-bottom: none; }
+  .row-label { font-size: 13px; font-weight: 500; min-width: 110px; padding-top: 1px; flex-shrink: 0; }
+  .row-detail { font-size: 13px; color: var(--text2); line-height: 1.5; flex: 1; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 20px; margin-left: auto; flex-shrink: 0; }
+  .b-red { background: var(--red-bg); color: var(--red); }
+  .b-amber { background: var(--amber-bg); color: var(--amber); }
+  .b-blue { background: var(--blue-bg); color: var(--blue); }
+  .b-green { background: var(--green-bg); color: var(--green); }
+  .b-gray { background: var(--bg3); color: var(--text2); }
+
+  /* Meal blocks */
+  .meal-block { border-left: 3px solid var(--border2); padding: 10px 14px; margin-bottom: 10px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--bg3); }
+  .meal-time { font-size: 11px; color: var(--text3); margin-bottom: 3px; }
+  .meal-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .meal-detail { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .meal-kcal { font-size: 11px; color: var(--text3); margin-top: 5px; }
+  .m-blue { border-left-color: var(--blue); }
+  .m-green { border-left-color: var(--green); }
+  .m-amber { border-left-color: var(--amber); }
+  .m-red { border-left-color: #ec4899; }
+  .m-purple { border-left-color: var(--purple); }
+
+  /* Alert boxes */
+  .alert { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .alert-red { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+  .alert-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.2); }
+
+  /* Toggle */
+  .toggle-row { display: flex; gap: 6px; margin-bottom: 14px; }
+  .toggle-btn { padding: 7px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: transparent; cursor: pointer; font-size: 13px; color: var(--text2); }
+  .toggle-btn.on { background: var(--bg3); color: var(--text); border-color: var(--border2); font-weight: 500; }
+
+  /* Exercise list */
+  .ex-list { list-style: none; }
+  .ex-list li { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .ex-list li:last-child { border-bottom: none; }
+  .ex-sets { font-size: 12px; color: var(--text2); }
+
+  /* Phase strip */
+  .phase-strip { display: flex; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+  .phase { flex: 1; padding: 10px 6px; text-align: center; }
+  .ph1 { background: rgba(59,130,246,0.15); }
+  .ph2 { background: rgba(34,197,94,0.15); }
+  .ph3 { background: rgba(245,158,11,0.15); }
+  .ph4 { background: rgba(168,85,247,0.15); }
+  .phase-name { font-size: 11px; font-weight: 600; color: var(--text); }
+  .phase-dates { font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+  /* Form elements */
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; color: var(--text2); margin-bottom: 7px; display: block; }
+  .form-input { width: 120px; padding: 8px 12px; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; font-family: inherit; }
+  .form-input:focus { outline: none; border-color: var(--blue); }
+  textarea.form-input { width: 100%; height: 70px; resize: vertical; }
+  .picker-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick-btn { padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; cursor: pointer; font-size: 12px; color: var(--text2); font-family: inherit; transition: all 0.15s; }
+  .pick-btn.sel { background: var(--blue-bg); color: var(--blue); border-color: rgba(59,130,246,0.3); }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .section-sub { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+
+  /* Save button */
+  .save-btn { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--blue-bg); color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+  .save-btn:hover { background: var(--blue); color: #fff; }
+  .save-msg { font-size: 12px; color: var(--text2); text-align: center; margin-top: 8px; min-height: 18px; }
+
+  /* Week log entries */
+  .week-entry { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .week-entry:last-child { border-bottom: none; }
+  .week-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .week-num { font-size: 12px; color: var(--text3); }
+  .week-weight { font-size: 15px; font-weight: 700; }
+  .week-diff { font-size: 12px; }
+  .pace-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-left: auto; }
+  .pace-good { background: var(--green-bg); color: var(--green); }
+  .pace-slow { background: var(--amber-bg); color: var(--amber); }
+  .pace-off { background: var(--red-bg); color: var(--red); }
+  .week-detail { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* Gut bars */
+  .gut-bar { margin-bottom: 10px; }
+  .gut-bar-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+
+  /* Supp rows */
+  .supp-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .supp-row:last-child { border-bottom: none; }
+  .supp-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .supp-dose { font-size: 12px; color: var(--blue); margin-bottom: 4px; }
+  .supp-why { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  .empty { text-align: center; padding: 24px; color: var(--text3); font-size: 13px; }
+  .note { font-size: 12px; color: var(--text2); line-height: 1.6; margin-top: 8px; }
+  .saving { font-size: 11px; color: var(--text3); text-align: right; min-height: 16px; margin-bottom: 6px; }
+
+  /* Pills */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--text2); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Humza's Fitness Hub</h1>
+    <p>55 kg → 60 kg · Wedding 6 Aug 2026</p>
+  </div>
+  <div class="days-badge" id="days-badge">122 days left</div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="nav(&#39;tracker&#39;,this)">Log</button>
+  <button class="nav-btn" onclick="nav(&#39;progress&#39;,this)">Progress</button>
+  <button class="nav-btn" onclick="nav(&#39;meals&#39;,this)">Meal plan</button>
+  <button class="nav-btn" onclick="nav(&#39;training&#39;,this)">Training</button>
+  <button class="nav-btn" onclick="nav(&#39;targets&#39;,this)">Targets</button>
+  <button class="nav-btn" onclick="nav(&#39;supps&#39;,this)">Supplements</button>
+</nav>
+
+<!-- LOG -->
+<div id="screen-tracker" class="screen active">
+  <div class="saving" id="saving-ind"></div>
+  <div class="card">
+    <div class="card-title">Weekly check-in — every Monday morning</div>
+
+    <div class="form-group">
+      <label class="form-label">Weight (kg)</label>
+      <input type="number" class="form-input" id="inp-weight" step="0.1" min="50" max="80" placeholder="e.g. 55.4">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Training sessions this week</label>
+      <div class="picker-row" id="pick-sess">
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,0,this)">0</button>
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,1,this)">1</button>
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,2,this)">2</button>
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,3,this)">3</button>
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,4,this)">4</button>
+        <button class="pick-btn" onclick="pick(&#39;sess&#39;,&#39;5+&#39;,this)">5+</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Hit protein target most days?</label>
+      <div class="picker-row">
+        <button class="pick-btn" onclick="pick(&#39;prot&#39;,&#39;Most days&#39;,this)">Most days</button>
+        <button class="pick-btn" onclick="pick(&#39;prot&#39;,&#39;Some days&#39;,this)">Some days</button>
+        <button class="pick-btn" onclick="pick(&#39;prot&#39;,&#39;Rarely&#39;,this)">Rarely</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Creatine taken daily?</label>
+      <div class="picker-row">
+        <button class="pick-btn" onclick="pick(&#39;creat&#39;,&#39;Every day&#39;,this)">Every day</button>
+        <button class="pick-btn" onclick="pick(&#39;creat&#39;,&#39;Most days&#39;,this)">Most days</button>
+        <button class="pick-btn" onclick="pick(&#39;creat&#39;,&#39;Missed some&#39;,this)">Missed some</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-sub">Gut health this week</div>
+
+    <div class="form-group">
+      <label class="form-label">Overall gut score</label>
+      <div class="picker-row">
+        <button class="pick-btn" onclick="pick(&#39;gut&#39;,1,this)">1 — very poor</button>
+        <button class="pick-btn" onclick="pick(&#39;gut&#39;,2,this)">2 — poor</button>
+        <button class="pick-btn" onclick="pick(&#39;gut&#39;,3,this)">3 — ok</button>
+        <button class="pick-btn" onclick="pick(&#39;gut&#39;,4,this)">4 — good</button>
+        <button class="pick-btn" onclick="pick(&#39;gut&#39;,5,this)">5 — great</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mucus level</label>
+      <div class="picker-row">
+        <button class="pick-btn" onclick="pick(&#39;mucus&#39;,&#39;None&#39;,this)">None</button>
+        <button class="pick-btn" onclick="pick(&#39;mucus&#39;,&#39;Mild&#39;,this)">Mild</button>
+        <button class="pick-btn" onclick="pick(&#39;mucus&#39;,&#39;Moderate&#39;,this)">Moderate</button>
+        <button class="pick-btn" onclick="pick(&#39;mucus&#39;,&#39;High&#39;,this)">High</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">BPC-157 taken daily?</label>
+      <div class="picker-row">
+        <button class="pick-btn" onclick="pick(&#39;bpc&#39;,&#39;Every day&#39;,this)">Every day</button>
+        <button class="pick-btn" onclick="pick(&#39;bpc&#39;,&#39;Most days&#39;,this)">Most days</button>
+        <button class="pick-btn" onclick="pick(&#39;bpc&#39;,&#39;Missed some&#39;,this)">Missed some</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes / flare-ups this week</label>
+      <textarea class="form-input" id="inp-notes" placeholder="e.g. bad flare Wed, felt strong in gym, ate out Fri..."></textarea>
+    </div>
+
+    <button class="save-btn" onclick="saveWeek()">Save this week's check-in</button>
+    <div class="save-msg" id="save-msg"></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="screen-progress" class="screen">
+  <div class="metric-grid" id="prog-metrics">
+    <div class="metric"><div class="metric-label">Start</div><div class="metric-val">55 kg</div><div class="metric-sub">6 Apr 2026</div></div>
+    <div class="metric"><div class="metric-label">Current</div><div class="metric-val" id="m-cur">—</div><div class="metric-sub">Latest log</div></div>
+    <div class="metric"><div class="metric-label">Gained</div><div class="metric-val" id="m-gain">—</div><div class="metric-sub">Since start</div></div>
+    <div class="metric"><div class="metric-label">Weeks logged</div><div class="metric-val" id="m-wks">0</div><div class="metric-sub">of 17</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels"><span>55 kg</span><span>60 kg</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="prog-bar" style="width:0%"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Weekly log</div>
+    <div id="week-list"><div class="empty">No weeks logged yet.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Gut trend</div>
+    <div id="gut-trend"><div class="empty">Gut scores will appear here.</div></div>
+  </div>
+</div>
+
+<!-- MEALS -->
+<div id="screen-meals" class="screen">
+  <div class="alert alert-red">You are currently in a flare. Switch to remission mode when symptoms settle.</div>
+  <div class="toggle-row">
+    <button class="toggle-btn on" id="btn-flare" onclick="mealMode(&#39;flare&#39;)">During a flare</button>
+    <button class="toggle-btn" id="btn-rem" onclick="mealMode(&#39;remission&#39;)">In remission</button>
+  </div>
+
+  <div id="meals-flare">
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Calories</div><div class="metric-val">2,200</div><div class="metric-sub">kcal</div></div>
+      <div class="metric"><div class="metric-label">Protein</div><div class="metric-val">140 g</div><div class="metric-sub">minimum</div></div>
+      <div class="metric"><div class="metric-label">Meals</div><div class="metric-val">4–5</div><div class="metric-sub">small &amp; frequent</div></div>
+      <div class="metric"><div class="metric-label">Fibre</div><div class="metric-val">Low</div><div class="metric-sub">low-residue</div></div>
+    </div>
+    <div class="meal-block m-blue"><div class="meal-time">Morning</div><div class="meal-title">Soft scrambled eggs + white toast</div><div class="meal-detail">3–4 well-cooked scrambled eggs with butter, 2 slices white bread, glass of whole milk. No spice, no raw veg.</div><div class="meal-kcal">~500 kcal · ~32 g protein</div></div>
+    <div class="meal-block m-green"><div class="meal-time">Mid-morning</div><div class="meal-title">Protein shake with whole milk</div><div class="meal-detail">1 scoop halal whey + 300 ml whole milk. Simple, no gut stress.</div><div class="meal-kcal">~350 kcal · ~35 g protein</div></div>
+    <div class="meal-block m-amber"><div class="meal-time">Lunch</div><div class="meal-title">Boiled or baked chicken with white rice</div><div class="meal-detail">Plain chicken thighs (skin off), well-cooked white rice. Salt and cumin ok. No onion or garlic base.</div><div class="meal-kcal">~550 kcal · ~40 g protein</div></div>
+    <div class="meal-block m-red"><div class="meal-time">Afternoon</div><div class="meal-title">Greek yogurt + ripe banana</div><div class="meal-detail">200 g full-fat Greek yogurt (halal, no pork gelatin) with a ripe banana mashed in.</div><div class="meal-kcal">~300 kcal · ~15 g protein</div></div>
+    <div class="meal-block m-purple"><div class="meal-time">Dinner</div><div class="meal-title">Baked fish or chicken with mashed potato</div><div class="meal-detail">Baked salmon, tilapia, or chicken with mashed potato (butter + whole milk). Well-cooked carrots or courgette if tolerated.</div><div class="meal-kcal">~550 kcal · ~40 g protein</div></div>
+    <p class="note">Total ~2,250 kcal · ~162 g protein. Eat slowly, chew thoroughly. Avoid onion, garlic, raw veg, spicy food, and fizzy drinks.</p>
+  </div>
+
+  <div id="meals-remission" style="display:none">
+    <div class="alert alert-green">In remission — increase variety and calories. Reintroduce foods one at a time to spot personal triggers.</div>
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Calories</div><div class="metric-val">2,400</div><div class="metric-sub">kcal</div></div>
+      <div class="metric"><div class="metric-label">Protein</div><div class="metric-val">160 g</div><div class="metric-sub">full target</div></div>
+      <div class="metric"><div class="metric-label">Meals</div><div class="metric-val">4</div><div class="metric-sub">structured</div></div>
+      <div class="metric"><div class="metric-label">Fibre</div><div class="metric-val">Moderate</div><div class="metric-sub">tolerated only</div></div>
+    </div>
+    <div class="meal-block m-blue"><div class="meal-time">Morning</div><div class="meal-title">Eggs + toast + whole milk</div><div class="meal-detail">4 scrambled or fried eggs, 2 slices white toast with butter, glass of whole milk. Or overnight oats with whey protein stirred in.</div><div class="meal-kcal">~600 kcal · ~38 g protein</div></div>
+    <div class="meal-block m-green"><div class="meal-time">Lunch</div><div class="meal-title">Chicken or lamb with rice</div><div class="meal-detail">Home-cooked karahi, curry, or grilled meat with white rice and ghee. Garlic-infused oil instead of raw garlic if still sensitive.</div><div class="meal-kcal">~700 kcal · ~45 g protein</div></div>
+    <div class="meal-block m-amber"><div class="meal-time">Post-workout / afternoon</div><div class="meal-title">Protein shake + snack</div><div class="meal-detail">Whey shake with whole milk + banana or Greek yogurt with mixed nuts.</div><div class="meal-kcal">~450 kcal · ~40 g protein</div></div>
+    <div class="meal-block m-red"><div class="meal-time">Dinner</div><div class="meal-title">Main home-cooked meal</div><div class="meal-detail">Whatever is cooked at home — daal, biryani, karahi, grilled meat with chapatti or rice. Add extra rice for calories. Prioritise the protein portion.</div><div class="meal-kcal">~700 kcal · ~40 g protein</div></div>
+    <p class="note">Total ~2,450 kcal · ~163 g protein. Structure matters more than perfection.</p>
+  </div>
+</div>
+
+<!-- TRAINING -->
+<div id="screen-training" class="screen">
+  <div class="alert alert-red">Currently in a flare — aim for 2 sessions this week. Reduce intensity. Focus on maintaining muscle, not building it.</div>
+  <div class="card">
+    <div class="card-title">Weekly split</div>
+    <div class="row"><span class="row-label">Monday</span><span class="row-detail">Push — chest, shoulders, triceps</span><span class="badge b-blue">Push</span></div>
+    <div class="row"><span class="row-label">Wednesday</span><span class="row-detail">Pull — back, biceps, rear delts</span><span class="badge b-green">Pull</span></div>
+    <div class="row"><span class="row-label">Friday</span><span class="row-detail">Legs — quads, hamstrings, glutes, calves</span><span class="badge b-amber">Legs</span></div>
+    <div class="row"><span class="row-label">Saturday</span><span class="row-detail">Optional 4th session</span><span class="badge b-gray">Optional</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Push day</div>
+    <ul class="ex-list">
+      <li>Flat bench press (barbell or dumbbell)<span class="ex-sets">4 × 8–10</span></li>
+      <li>Incline dumbbell press<span class="ex-sets">3 × 10–12</span></li>
+      <li>Seated shoulder press<span class="ex-sets">3 × 10–12</span></li>
+      <li>Lateral raises<span class="ex-sets">3 × 15–20</span></li>
+      <li>Cable chest fly<span class="ex-sets">3 × 12–15</span></li>
+      <li>Tricep pushdown (rope)<span class="ex-sets">3 × 12–15</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Pull day</div>
+    <ul class="ex-list">
+      <li>Lat pulldown or assisted pull-up<span class="ex-sets">4 × 8–10</span></li>
+      <li>Seated cable row<span class="ex-sets">3 × 10–12</span></li>
+      <li>Single-arm dumbbell row<span class="ex-sets">3 × 10–12</span></li>
+      <li>Face pulls<span class="ex-sets">3 × 15–20</span></li>
+      <li>Barbell or dumbbell curl<span class="ex-sets">3 × 10–12</span></li>
+      <li>Hammer curls<span class="ex-sets">3 × 12–15</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Legs day</div>
+    <ul class="ex-list">
+      <li>Barbell squat or leg press<span class="ex-sets">4 × 8–10</span></li>
+      <li>Romanian deadlift<span class="ex-sets">3 × 10–12</span></li>
+      <li>Leg extension<span class="ex-sets">3 × 12–15</span></li>
+      <li>Leg curl<span class="ex-sets">3 × 12–15</span></li>
+      <li>Walking lunges<span class="ex-sets">3 × 12 each leg</span></li>
+      <li>Calf raises<span class="ex-sets">4 × 15–20</span></li>
+    </ul>
+  </div>
+  <p class="note" style="margin-top:4px;">Add a rep or small amount of weight each week. Rest 2–3 min between compound sets, 60–90 sec between isolation.</p>
+</div>
+
+<!-- TARGETS -->
+<div id="screen-targets" class="screen">
+  <div class="phase-strip">
+    <div class="phase ph1"><div class="phase-name">Foundation</div><div class="phase-dates">Apr–May</div></div>
+    <div class="phase ph2"><div class="phase-name">Build</div><div class="phase-dates">May–Jun</div></div>
+    <div class="phase ph3"><div class="phase-name">Push</div><div class="phase-dates">Jun–Jul</div></div>
+    <div class="phase ph4"><div class="phase-name">Peak</div><div class="phase-dates">Jul–Aug</div></div>
+  </div>
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Start</div><div class="metric-val">55 kg</div><div class="metric-sub">6 Apr 2026</div></div>
+    <div class="metric"><div class="metric-label">Target</div><div class="metric-val">60 kg</div><div class="metric-sub">6 Aug 2026</div></div>
+    <div class="metric"><div class="metric-label">Rate needed</div><div class="metric-val">0.3 kg</div><div class="metric-sub">per week</div></div>
+    <div class="metric"><div class="metric-label">Body fat</div><div class="metric-val">≤22%</div><div class="metric-sub">hold or below</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Monthly milestones</div>
+    <div class="row"><span class="row-label">End of April</span><span class="row-detail">55.5 – 56 kg</span></div>
+    <div class="row"><span class="row-label">End of May</span><span class="row-detail">56.5 – 57 kg</span></div>
+    <div class="row"><span class="row-label">End of June</span><span class="row-detail">57.5 – 58.5 kg</span></div>
+    <div class="row"><span class="row-label">End of July</span><span class="row-detail">59 – 59.5 kg</span></div>
+    <div class="row"><span class="row-label">6 Aug — wedding</span><span class="row-detail" style="color:var(--blue);font-weight:600;">60 kg</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Non-negotiables every week</div>
+    <div class="row"><span class="row-label">Eat breakfast</span><span class="row-detail">Every single day — the #1 habit to build</span><span class="badge b-red">Critical</span></div>
+    <div class="row"><span class="row-label">Protein target</span><span class="row-detail">140 g during flare · 160 g in remission</span><span class="badge b-red">Critical</span></div>
+    <div class="row"><span class="row-label">Creatine 5 g</span><span class="row-detail">Every day including rest days</span><span class="badge b-red">Critical</span></div>
+    <div class="row"><span class="row-label">Train 2–3×</span><span class="row-detail">Even during a flare — lighter sessions count</span><span class="badge b-amber">Important</span></div>
+    <div class="row"><span class="row-label">Monday weigh-in</span><span class="row-detail">Same time, before eating, every week</span><span class="badge b-amber">Important</span></div>
+    <div class="row"><span class="row-label">2.5–3 L water</span><span class="row-detail">Extra important with Crohn's — higher fluid loss</span><span class="badge b-blue">Daily</span></div>
+  </div>
+</div>
+
+<!-- SUPPLEMENTS -->
+<div id="screen-supps" class="screen">
+  <div class="alert alert-green">You're already on BPC-157 and Vitamin D3+K2 — both well chosen for your situation.</div>
+  <div class="card">
+    <div class="card-title">Currently taking ✓</div>
+    <div class="supp-row"><div class="supp-name">BPC-157 (oral)</div><div class="supp-dose">250–500 mcg daily, fasted in the morning</div><div class="supp-why">Supports gut mucosal healing and tissue repair. Most relevant during an active flare — keep taking it when symptoms are at their worst.</div></div>
+    <div class="supp-row"><div class="supp-name">Vitamin D3 + K2</div><div class="supp-dose">3,000 IU D3 + 100 mcg K2 daily with food</div><div class="supp-why">Crohn's patients are frequently deficient. Supports immune regulation, testosterone, and bone density. Worth taking year-round in the UK.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Add now — muscle building</div>
+    <div class="supp-row"><div class="supp-name">Creatine monohydrate</div><div class="supp-dose">5 g daily, any time — start today</div><div class="supp-why">Most evidence-backed muscle supplement. Expect 1–1.5 kg water weight in first 2 weeks — normal and counts toward your 60 kg goal. Take every day including rest days.</div></div>
+    <div class="supp-row"><div class="supp-name">Whey protein (halal certified)</div><div class="supp-dose">1–2 scoops daily to close the protein gap</div><div class="supp-why">MyProtein and Bulk both have halal-certified options. Mix with whole milk for extra calories. Food first, shake second.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Consider adding — gut health</div>
+    <div class="supp-row"><div class="supp-name">L-glutamine</div><div class="supp-dose">5–10 g daily in water</div><div class="supp-why">Primary fuel for gut lining cells. May reduce intestinal permeability during a flare. Well tolerated and pairs well with BPC-157.</div></div>
+    <div class="supp-row"><div class="supp-name">Zinc carnosine</div><div class="supp-dose">75 mg twice daily with food</div><div class="supp-why">Specifically supports mucosal healing in the GI tract. Good complement to BPC-157.</div></div>
+    <div class="supp-row"><div class="supp-name">Omega-3 fish oil</div><div class="supp-dose">2–3 g EPA+DHA daily with a meal</div><div class="supp-why">Anti-inflammatory — some evidence for reducing Crohn's flare frequency and supporting muscle protein synthesis.</div></div>
+  </div>
+  <p class="note">Check any new supplements with your gastroenterologist, especially if you are on immunosuppressants or biologics.</p>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://fzuhxkbrylhxlgjclzun.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Ur6Cn7Q9xQ864O5vVpT9Gw_cmGQ_As7';
+const HEADERS = { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY };
+
+const SEL = {};
+
+// Days countdown
+const wedding = new Date('2026-08-06');
+const daysLeft = Math.ceil((wedding - new Date()) / 86400000);
+document.getElementById('days-badge').textContent = (daysLeft > 0 ? daysLeft : 0) + ' days left';
+
+function nav(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'progress') loadProgress();
+}
+
+function pick(key, val, btn) {
+  SEL[key] = val;
+  btn.closest('.picker-row').querySelectorAll('.pick-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function mealMode(mode) {
+  document.getElementById('meals-flare').style.display = mode === 'flare' ? 'block' : 'none';
+  document.getElementById('meals-remission').style.display = mode === 'remission' ? 'block' : 'none';
+  document.getElementById('btn-flare').classList.toggle('on', mode === 'flare');
+  document.getElementById('btn-rem').classList.toggle('on', mode === 'remission');
+}
+
+function showSaveMsg(msg, col) {
+  const el = document.getElementById('save-msg');
+  el.textContent = msg;
+  el.style.color = col || 'var(--text2)';
+  setTimeout(() => el.textContent = '', 3500);
+}
+
+function showSaving(msg) {
+  const el = document.getElementById('saving-ind');
+  el.textContent = msg;
+  setTimeout(() => el.textContent = '', 2500);
+}
+
+async function getWeekCount() {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/weekly_logs?select=id`, { headers: HEADERS });
+  const data = await res.json();
+  return Array.isArray(data) ? data.length : 0;
+}
+
+async function saveWeek() {
+  const weight = parseFloat(document.getElementById('inp-weight').value);
+  if (!weight || weight < 50 || weight > 80) { showSaveMsg('Please enter a valid weight (50–80 kg)', 'var(--red)'); return; }
+  if (SEL.sess === undefined) { showSaveMsg('Please select sessions this week', 'var(--red)'); return; }
+
+  showSaving('Saving...');
+  try {
+    const count = await getWeekCount();
+    const payload = {
+      week_num: count + 1,
+      log_date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      weight,
+      sessions: String(SEL.sess),
+      protein: SEL.prot || '—',
+      creatine: SEL.creat || '—',
+      gut_score: SEL.gut ? String(SEL.gut) : '—',
+      mucus: SEL.mucus || '—',
+      bpc: SEL.bpc || '—',
+      notes: document.getElementById('inp-notes').value.trim()
+    };
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/weekly_logs`, {
+      method: 'POST',
+      headers: { ...HEADERS, 'Prefer': 'return=minimal' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok || res.status === 201) {
+      showSaveMsg('Week ' + (count + 1) + ' saved ✓', 'var(--green)');
+      document.getElementById('inp-weight').value = '';
+      document.getElementById('inp-notes').value = '';
+      document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('sel'));
+      Object.keys(SEL).forEach(k => delete SEL[k]);
+    } else {
+      const err = await res.text();
+      showSaveMsg('Error saving — try again', 'var(--red)');
+      console.error(err);
+    }
+  } catch (e) {
+    showSaveMsg('Connection error — check internet', 'var(--red)');
+    console.error(e);
+  }
+}
+
+async function loadProgress() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/weekly_logs?select=*&order=created_at.asc`, { headers: HEADERS });
+    const weeks = await res.json();
+    if (!Array.isArray(weeks) || !weeks.length) {
+      document.getElementById('m-cur').textContent = '—';
+      document.getElementById('m-gain').textContent = '—';
+      document.getElementById('m-wks').textContent = '0';
+      document.getElementById('prog-bar').style.width = '0%';
+      document.getElementById('week-list').innerHTML = '<div class="empty">No weeks logged yet.</div>';
+      document.getElementById('gut-trend').innerHTML = '<div class="empty">Gut scores will appear here.</div>';
+      return;
+    }
+    const latest = weeks[weeks.length - 1];
+    const gained = (latest.weight - 55).toFixed(1);
+    document.getElementById('m-cur').textContent = latest.weight + ' kg';
+    document.getElementById('m-gain').textContent = (gained > 0 ? '+' : '') + gained + ' kg';
+    document.getElementById('m-wks').textContent = weeks.length;
+    const pct = Math.min(100, Math.max(0, ((latest.weight - 55) / 5) * 100));
+    document.getElementById('prog-bar').style.width = Math.round(pct) + '%';
+
+    let html = '';
+    [...weeks].reverse().forEach((w, ri) => {
+      const i = weeks.length - 1 - ri;
+      const prev = i > 0 ? weeks[i - 1].weight : 55;
+      const diff = (w.weight - prev).toFixed(1);
+      const diffCol = diff > 0 ? 'var(--green)' : diff < 0 ? 'var(--red)' : 'var(--text2)';
+      const exp = 55 + ((i + 1) * (5 / 17));
+      const paceClass = w.weight >= exp - 0.3 ? 'pace-good' : w.weight >= exp - 0.8 ? 'pace-slow' : 'pace-off';
+      const paceLabel = w.weight >= exp - 0.3 ? 'On pace' : w.weight >= exp - 0.8 ? 'Slightly behind' : 'Behind';
+      html += `<div class="week-entry">
+        <div class="week-top">
+          <span class="week-num">Wk ${w.week_num} · ${w.log_date}</span>
+          <span class="week-weight">${w.weight} kg</span>
+          <span class="week-diff" style="color:${diffCol}">${diff > 0 ? '+' : ''}${diff} kg</span>
+          <span class="pace-badge ${paceClass}">${paceLabel}</span>
+        </div>
+        <div class="week-detail">Sessions: ${w.sessions} · Protein: ${w.protein} · Gut: ${w.gut_score}/5 · Mucus: ${w.mucus}${w.notes ? ' · ' + w.notes : ''}</div>
+      </div>`;
+    });
+    document.getElementById('week-list').innerHTML = html;
+
+    let gutHtml = '';
+    weeks.forEach(w => {
+      if (!w.gut_score || w.gut_score === '—') return;
+      const g = parseInt(w.gut_score);
+      const bw = Math.round((g / 5) * 100);
+      const col = g >= 4 ? 'var(--green)' : g >= 3 ? 'var(--amber)' : 'var(--red)';
+      gutHtml += `<div class="gut-bar"><div class="gut-bar-top"><span>Wk ${w.week_num} · ${w.log_date}</span><span>${g}/5 — mucus: ${w.mucus}</span></div><div class="prog-bg"><div class="prog-fill" style="width:${bw}%;background:${col}"></div></div></div>`;
+    });
+    document.getElementById('gut-trend').innerHTML = gutHtml || '<div class="empty">No gut scores logged yet.</div>';
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+loadProgress();
+</script>
+
+
+</body></html>
